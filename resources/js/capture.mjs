@@ -43,8 +43,9 @@ async function readStdin() {
 async function login(page, manifest) {
     const url = `https://${manifest.domain}${manifest.loginPath}`;
     await page.goto(url, { waitUntil: 'domcontentloaded' });
-    await page.getByRole('textbox', { name: 'Email address*' }).fill(manifest.email);
-    await page.getByRole('textbox', { name: 'Password*' }).fill(manifest.password);
+    // Filament 5 marks the required asterisk aria-hidden, so match the label prefix.
+    await page.getByRole('textbox', { name: /^Email address/ }).fill(manifest.email);
+    await page.getByRole('textbox', { name: /^Password/ }).fill(manifest.password);
 
     const before = page.url();
     await page.getByRole('button', { name: 'Sign in' }).click();
